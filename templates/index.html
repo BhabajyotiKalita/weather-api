@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Weather App</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="{{ weather.main if weather else 'default-bg' }}">
+
+<body class="{{ weather.main if weather else 'default-bg' }}">
+
+<div class="container">
+
+    <h1>🌤 Weather Forecast</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="city"
+               placeholder="Search city..."
+               required>
+
+        <button>🔍</button>
+
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+
+    <div class="dashboard">
+
+        <div class="left">
+
+            <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png">
+
+            <h2>{{ weather.temp }}°C</h2>
+
+            <h3>{{ weather.description }}</h3>
+
+            <h4>📍 {{ weather.city }}, {{ weather.country }}</h4>
+
+        </div>
+
+        <div class="right">
+
+            <div class="card">
+                <div class="icon">🌡</div>
+                <span>Feels Like</span>
+                <strong>{{ weather.feels_like }}°C</strong>
+            </div>
+
+            <div class="card">
+                💧
+                <span>Humidity</span>
+                <strong>{{ weather.humidity }}%</strong>
+            </div>
+
+            <div class="card">
+                💨
+                <span>Wind</span>
+                <strong>{{ weather.wind }} m/s</strong>
+            </div>
+
+            <div class="card">
+                👀
+                <span>Visibility</span>
+                <strong>{{ weather.visibility }} km</strong>
+            </div>
+
+            <div class="card">
+                🌡
+                <span>Pressure</span>
+                <strong>{{ weather.pressure }} hPa</strong>
+            </div>
+
+            <div class="card">
+                🌅
+                <span>Sunrise</span>
+                <strong>{{ weather.sunrise }}</strong>
+            </div>
+
+            <div class="card">
+                🌇
+                <span>Sunset</span>
+                <strong>{{ weather.sunset }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
